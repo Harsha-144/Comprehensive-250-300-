@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive(250-300)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .question-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .submit-btn:hover {
+      background: #1e7e34;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Comprehensive(250-300)</h1>
+    <div id="quiz"></div>
+    <button class="submit-btn" onclick="checkAll()">Submit Answers</button>
+    <div id="summary" class="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+ 
+  {
+    "qNo": 1,
+    "q": "The technique which is not used by the decision tree to avoid overfitting is _____?",
+    "options": ["Naïve bayes", "Pre-pruning", "Post-pruning", "Ensemble – Random forest"],
+    "answer": 2
+  },
+  {
+    "qNo": 2,
+    "q": "The temporal aspect of the locality of reference means ________?",
+    "options": [
+      "That the recently executed instruction won’t be executed soon",
+      "That the recently executed instruction is temporarily not referenced",
+      "That the recently executed instruction will be executed soon again",
+      "That the adjacent item of the recently executed instruction will be executed soon"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 3,
+    "q": "The time complexity for Naive Bayes classifier for n feature, L class data is?",
+    "options": ["n*L", "O(n+L)", "O(n*L)", "O(n/L)"],
+    "answer": 2
+  },
+  {
+    "qNo": 4,
+    "q": "The time complexity of each point is pushed into the stack once, each point is removed from the stack at most once in Graham scan is?",
+    "options": ["O(N)", "O(N log N)", "O(1)", "O(log N)"],
+    "answer": 1
+  },
+  {
+    "qNo": 5,
+    "q": "The total amount of information contained in digital media is called?",
+    "options": ["Digital Universe", "Information Commons", "Source of Data", "Data Science"],
+    "answer": 0
+  },
+  {
+    "qNo": 6,
+    "q": "The transfer between CPU and Cache is ______________?",
+    "options": ["Block transfer", "Word transfer", "Set transfer", "Associative transfer"],
+    "answer": 1
+  },
+  {
+    "qNo": 7,
+    "q": "The traveling salesman problem involves n cities with paths connecting the cities. The time taken for traversing through all the cities, without knowing in advance the length of a minimum tour, is____?",
+    "options": ["O(n)", "O(n^2)", "O(n!)", "O(n/2)"],
+    "answer": 2
+  },
+  {
+    "qNo": 8,
+    "q": "The “Turing Machine” showed that you could use a/an _____ system to program any algorithmic task.",
+    "options": ["binary", "electro-chemical", "recursive", "semantic"],
+    "answer": 0
+  },
+  {
+    "qNo": 9,
+    "q": "The Epsilon-Closure of any state q will contain the state ______________ irrespective of q.",
+    "options": ["q", "Epsilon", "p", "Final state"],
+    "answer": 0
+  },
+  {
+    "qNo": 10,
+    "q": "These computers use the stored-program concept. Memory is used to store both program and data instructions and CPU gets instructions and/or data from memory. CPU decodes the instructions and then sequentially performs them.",
+    "options": ["Single Program Multiple Data (SPMD)", "Flynn’s taxonomy", "Von Neumann Architecture", "Harvard architecture"],
+    "answer": 2
+  },
+  {
+    "qNo": 11,
+    "q": "Time of which of the following operations depends on the length of a singly linked list?",
+    "options": [
+      "Delete the last element of the list",
+      "Delete the first element of the list",
+      "Add an element after the last element of the list",
+      "Interchange the first two elements of the list"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 12,
+    "q": "To execute all loops at their boundaries and within their operational bounds is an example of?",
+    "options": ["Black Box Testing", "Alpha Testing", "Recovery Testing", "White Box Testing"],
+    "answer": 0
+  },
+  {
+    "qNo": 13,
+    "q": "To view only the first 10 rows of the data frame 'myTable', which of the following functions should be used in R?",
+    "options": ["ncol(myTable, 10)", "nrow(myTable, 10)", "head(myTable, 10)", "tail(myTable,10)"],
+    "answer": 2
+  },
+  {
+    "qNo": 14,
+    "q": "To which of the following depth does the alpha-beta pruning can be applied?",
+    "options": ["10 states", "8 States", "Any depth", "6 States"],
+    "answer": 2
+  },
+  {
+    "qNo": 15,
+    "q": "Trace the output of the following snippet\n> x <- c(2,1,8,3)\n> x+c(1,2,3)",
+    "options": ["3 3 11 3", "3 3 11 4", "20", "Warning - Incompatible length cannot be added"],
+    "answer": 1
+  },
+  {
+    "qNo": 16,
+    "q": "Transport Layer Security (TLS) makes use of a __________ to expand secrets into blocks of data for purposes of key generation or validation.",
+    "options": ["pseudorandom function", "arithmetic function", "binomial function", "Poisson function"],
+    "answer": 0
+  },
+  {
+    "qNo": 17,
+    "q": "Two balanced binary trees are given with m and n elements, respectively. They can be merged into a balanced binary search tree in ____________ time.",
+    "options": ["O(m*n)", "O(m+n)", "O(m*log n)", "O(m*log(m+n))"],
+    "answer": 1
+  },
+  {
+    "qNo": 18,
+    "q": "Type-1 hypervisor is also called as?",
+    "options": ["bare metal hypervisor", "hosted hypervisor", "type-0 hypervisor", "direct hypervisor"],
+    "answer": 0
+  },
+  {
+    "qNo": 19,
+    "q": "Uncertainty arises in the Wumpus world because the agent’s sensors give only ____________.",
+    "options": [
+      "Full & Global information",
+      "Partial & Global Information",
+      "Partial & local Information",
+      "Full & local information"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 20,
+    "q": "Uniformed-Cost Search expands the node n with the?",
+    "options": ["Lowest path cost", "Heuristic cost", "Highest path cost", "Average path cost"],
+    "answer": 0
+  },
+  {
+    "qNo": 21,
+    "q": "Verification is __________________.",
+    "options": [
+      "Making sure that it is what the user really wants",
+      "Checking that we are building the right system",
+      "Checking that we are building the system right",
+      "Performed by an independent test team"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 22,
+    "q": "Weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source is known as _______.",
+    "options": ["Threat", "Risk", "Vulnerability", "Adversary"],
+    "answer": 2
+  },
+  {
+    "qNo": 23,
+    "q": "What are the four dimensions of Dependability?",
+    "options": [
+      "Usability, Reliability, Security, Flexibility",
+      "Availability, Reliability, Maintainability, Security",
+      "Availability, Reliability, Security, Safety",
+      "Security, Safety, Testability, Usability"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 24,
+    "q": "What if several points on same edge of convex hull in Graham Scan Algorithm?",
+    "options": [
+      "Include all of them in the increasing distance from Pi",
+      "Just pick the one with maximum distance from Pi",
+      "Ignore the points and move on to pick the next point",
+      "Include all the points"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 25,
+    "q": "What is a geom in the ggplot2 system?",
+    "options": [
+      "A plotting object like point, line, or other shape",
+      "A method for making conditioning plots",
+      "A method for mapping data to attributes like colour and size",
+      "A statistical transformation"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 26,
+    "q": "What is a heuristic function?",
+    "options": [
+      "A function to solve mathematical problems",
+      "A function which takes parameters of type string and returns an integer value",
+      "A function whose return type is nothing",
+      "A function that maps from problem state description to a value estimating cost to goal"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 27,
+    "q": "What is a node-link diagram?",
+    "options": [
+      "A visualization that shows the frequency of words in a text document",
+      "A visualization that shows the geographic location of data points",
+      "A visualization that shows the relationships between nodes and links in a network",
+      "A visualization that shows the changes in data over time"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 28,
+    "q": "What is Artificial Intelligence?",
+    "options": [
+      "Programming with your own intelligence",
+      "Putting your Intelligence into Computer",
+      "Playing a Game",
+      "Making a Machine Intelligent"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 29,
+    "q": "What is average time complexity of randomized quick sort?",
+    "options": ["O(nlogn)", "O(n^2)", "O(n^2logn)", "O(nlogn^2)"],
+    "answer": 0
+  },
+  {
+    "qNo": 30,
+    "q": "What is state space?",
+    "options": [
+      "The whole problem",
+      "Your Definition to a problem",
+      "Representing your problem with variable and parameter",
+      "Problem you design"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 31,
+    "q": "What is the appropriate pairing of items in the two columns listing various activities encountered in a software life cycle?\nP. Requirements Capture Q. Design R. Implementation S. Maintenance\n1. Module Development and Integration 2. Domain Analysis 3. Structural and Behavioral Modeling 4. Performance Tuning",
+    "options": [
+      "P-3, Q-2, R-4, S-1",
+      "P-2, Q-3, R-1, S-4",
+      "P-3, Q-2, R-1, S-4",
+      "P-2, Q-3, R-4, S-1"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 32,
+    "q": "What is the consequence between a node and its predecessors while creating Bayesian network?",
+    "options": [
+      "Functionally dependent",
+      "Dependent",
+      "Conditionally independent",
+      "Both conditionally dependent & Dependent"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 33,
+    "q": "What is the correct formula to calculate the cost of a cloud computing deployment?",
+    "options": [
+      "CostCLOUD = Σ(UnitCostCLOUD / (Revenue + CostCLOUD))",
+      "CostCLOUD = Σ(UnitCostCLOUD / (Revenue - CostCLOUD))",
+      "CostCLOUD = Σ(UnitCostCLOUD x (Revenue - CostCLOUD))",
+      "CostCLOUD = Σ(UnitCostCLOUD x (Revenue + CostCLOUD))"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 34,
+    "q": "What is the correct way of writing a simple linear regression equation in the formula parameter in R?",
+    "options": [
+      "Salary = YearsExperience",
+      "Salary ~ YearsExperience",
+      "Salary == YearsExperience",
+      "Salary = a * YearsExperience + b"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 35,
+    "q": "What is the cost involved for B2(outer loop) in the code which calculating time complexity?\nsum = 0; for(i=0; i<N; i++) B2 for(j=0; j<N; j++) sum += arr[i][j];",
+    "options": ["B2", "B2*(N+1)", "B2*N*(n+1)", "B2*N^2"],
+    "answer": 0
+  },
+  {
+    "qNo": 36,
+    "q": "What is the expansion if PEAS in task environment?",
+    "options": [
+      "Peer, Environment, Actuators, Sense",
+      "Perceiving, Environment, Actuators, Sensors",
+      "Performance, Environment, Actuators, Sensors",
+      "Performance, Entity, Agent, Sensor"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 37,
+    "q": "What is the full form of JESS in Expert System Technology?",
+    "options": [
+      "Java Expert System Shell",
+      "Javascript Expert System Shell",
+      "Java Expert Sub System",
+      "Javascript Expert Sub System"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 38,
+    "q": "What is the high speed memory between the main memory and the CPU called?",
+    "options": ["Register Memory", "Cache Memory", "Storage Memory", "Virtual Memory"],
+    "answer": 1
+  },
+  {
+    "qNo": 39,
+    "q": "What is the main advantage of backward state-space search?",
+    "options": ["Cost", "Actions", "Relevant Actions", "Time"],
+    "answer": 2
+  },
+  {
+    "qNo": 40,
+    "q": "What is the problem space of means-end analysis?",
+    "options": [
+      "An initial state and one or more goal states",
+      "One or more initial states and one goal state",
+      "One or more initial states and one or more goal state",
+      "One initial state and one goal state"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 41,
+    "q": "What is the purpose of using randomized quick sort over standard quick sort?",
+    "options": [
+      "So as to avoid worst case time complexity",
+      "So as to avoid worst case space complexity",
+      "To improve accuracy of input",
+      "To improve average time complexity"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 42,
+    "q": "What is the standard way to import matplotlib’s pyplot library in python?",
+    "options": [
+      "import matplot as plt",
+      "import matplotlib.pyplot as plt",
+      "from matplotlib import pyplot as plt",
+      "import matplotlib pyplot as plt"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 43,
+    "q": "What is the term used for describing the judgmental or common sense part of problem solving?",
+    "options": ["Heuristic", "Critical", "Value Based", "Analytical"],
+    "answer": 0
+  },
+  {
+    "qNo": 44,
+    "q": "What is the total number of quantifications available in artificial intelligence?",
+    "options": ["4", "3", "1", "2 (Universal (for all) and Existential quantifiers (there exists))"],
+    "answer": 3
+  },
+  {
+    "qNo": 45,
+    "q": "What is the worst case complexity of quick hull?",
+    "options": ["O(N)", "O(N log N)", "O(N^2)", "O(log N)"],
+    "answer": 2
+  },
+  {
+    "qNo": 46,
+    "q": "What is {1,2}* n {2,3}*?",
+    "options": ["{12,2}*", "{23,2}*", "{2}*", "{12,23}*"],
+    "answer": 3
+  },
+  {
+    "qNo": 47,
+    "q": "What kind of environment is a crossword puzzle?",
+    "options": ["Static", "Dynamic", "Semidynamic", "Stochastic"],
+    "answer": 0
+  },
+  {
+    "qNo": 48,
+    "q": "What technique is best for showing relationships between variables in a 2D space?",
+    "options": ["Scatter plots", "Bar graphs", "Line graphs", "Pie charts"],
+    "answer": 0
+  },
+  {
+    "qNo": 49,
+    "q": "What technique should be used to visualize large amounts of data points in a compact and readable format?",
+    "options": ["Pie charts", "Heat maps", "Bubble charts", "Box plots"],
+    "answer": 1
+  },
+  {
+    "qNo": 50,
+    "q": "What type of visualization is best for comparing multiple data sets over time and highlighting outliers?",
+    "options": ["Box plots", "Line graphs", "Scatter plots", "Bar graphs"],
+    "answer": 1
+  },
+  {
+    "qNo": 51,
+    "q": "What type of visualization is best for comparing the size of multiple data sets?",
+    "options": ["Scatter plots", "Bar graphs", "Line graphs", "Bubble charts"],
+    "answer": 1
+  },
+  {
+    "qNo": 52,
+    "q": "What type of visualization is best suited for showing how a variable changes over time?",
+    "options": ["Bar graphs", "Line graphs", "Scatter plots", "Pie charts"],
+    "answer": 1
+  },
+  {
+    "qNo": 53,
+    "q": "What type of visualization is best suited for showing the distribution of a single categorical variable?",
+    "options": ["Bar chart", "Pie chart", "Scatter plot", "Line chart"],
+    "answer": 0
+  },
+  {
+    "qNo": 54,
+    "q": "What type of visualization is best suited for showing the distribution of a single continuous variable across multiple categories?",
+    "options": ["Box plot", "Violin plot", "Scatter plot", "Line chart"],
+    "answer": 0
+  },
+  {
+    "qNo": 55,
+    "q": "What type of visualization is best suited for showing the distribution of a single continuous variable?",
+    "options": ["Box plot", "Histogram", "Line chart", "Scatter plot"],
+    "answer": 1
+  },
+  {
+    "qNo": 56,
+    "q": "What type of visualization is used to show the distribution of a data set?",
+    "options": ["Box plots", "Line graphs", "Scatter plots", "Bar graphs"],
+    "answer": 0
+  },
+  {
+    "qNo": 57,
+    "q": "What type of visualization technique is best suited for comparing two or more continuous variables?",
+    "options": ["Scatter plot", "Line chart", "Bar chart", "Histogram"],
+    "answer": 0
+  },
+  {
+    "qNo": 58,
+    "q": "What type of visualization technique is best suited for showing relationships between multiple categorical variables?",
+    "options": ["Dot plot", "Heatmap", "Mosaic plot", "Pie chart"],
+    "answer": 2
+  },
+  {
+    "qNo": 59,
+    "q": "What type of visualization technique is best suited for showing the flow of a single variable over time?",
+    "options": ["Line chart", "Bar chart", "Scatter plot", "Pie chart"],
+    "answer": 0
+  },
+  {
+    "qNo": 60,
+    "q": "What will be output for the following Python code?\nimport pandas as pd\nimport numpy as np\ns = pd.Series(np.random.randn(2))\nprint(s.size)",
+    "options": ["0", "2", "3", "1"],
+    "answer": 1
+  },
+  {
+    "qNo": 61,
+    "q": "What will be output for the following Python code?\nimport pandas as pd\nimport numpy as np\ns = pd.Series(np.random.randn(4))\nprint(s.ndim)",
+    "options": ["0", "2", "3", "1"],
+    "answer": 3
+  },
+  {
+    "qNo": 62,
+    "q": "What will be output for the following Python code?\ns = pd.Series([1,2,3,4,5],index = ['a','b','c','d','e'])\nprint(s['a'])",
+    "options": ["1", "2", "3", "4"],
+    "answer": 0
+  },
+  {
+    "qNo": 63,
+    "q": "What will be syntax for pandas dataframe in Python?",
+    "options": [
+      "pandas.DataFrame(data, index, dtype, copy)",
+      "pandas.DataFrame(data, index, rows, dtype, copy)",
+      "pandas_DataFrame(data, index, columns, dtype, copy)",
+      "pandas.DataFrame(data, index, columns, dtype, copy)"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 64,
+    "q": "What will be the output of the following Java program?",
+    "options": ["Hello", "World", "Hello World", "HelloWorld"],
+    "answer": 1
+  },
+  {
+    "qNo": 65,
+    "q": "What will be the time complexity of code given?\nsum=0; for(i=1;i<=n;i*=2){ for(j=1;j<=n;j++){ sum++; }}",
+    "options": ["O(n^2)", "O(n log n)", "O(n)", "O(n logn logn)"],
+    "answer": 1
+  },
+  {
+    "qNo": 66,
+    "q": "When a state in a FA has self loop its regular expression will have?",
+    "options": ["dot", "star", "binary+", "uniary +"],
+    "answer": 1
+  },
+  {
+    "qNo": 67,
+    "q": "When do FORD Fulkerson algorithm fails?",
+    "options": ["rational number", "irrational Number", "integer", "None of these"],
+    "answer": 1
+  },
+  {
+    "qNo": 68,
+    "q": "When more than one independent variable is used to model a target variable, the method is called as ____?",
+    "options": ["Coefficient of Determination", "Multilinear Classification", "Multiple Regression", "Dummy Variable Trap"],
+    "answer": 2
+  },
+  {
+    "qNo": 69,
+    "q": "When the Graham scan algorithm terminates, stack S contains exactly the vertices of CH(Q), in counterclockwise order of their appearance on the boundary.",
+    "options": ["True", "False", "", ""],
+    "answer": 0
+  },
+  {
+    "qNo": 70,
+    "q": "When there are infinite distinguishable strings then there cannot be a ____?",
+    "options": ["automata", "finite automata", "regular expression", "both finite automata and regular expression"],
+    "answer": 3
+  },
+  {
+    "qNo": 71,
+    "q": "When there is more than one final state in the reduced FA, then its regular expression will contain _________ operator surely",
+    "options": ["dot", "star", "binary +", "unary +"],
+    "answer": 2
+  },
+  {
+    "qNo": 72,
+    "q": "When using Branching, the usual sequencing of the PC is altered. A new instruction is loaded which is called ______",
+    "options": ["Branch target", "Loop target", "Forward target", "Jump instruction"],
+    "answer": 0
+  },
+  {
+    "qNo": 73,
+    "q": "When you choose a subset of population as sample that at least one common characteristic, it is called____",
+    "options": ["Systematic Sampling", "Stratified Sampling", "Random Sampling", "Cluster Sampling"],
+    "answer": 1
+  },
+  {
+    "qNo": 74,
+    "q": "Whenever the data is found in the cache memory it is called as _________",
+    "options": ["HIT", "MISS", "FOUND", "ERROR"],
+    "answer": 0
+  },
+  {
+    "qNo": 75,
+    "q": "Where does fog computing reside in a company's network?",
+    "options": ["At remote servers", "In the Cloud", "In a local network", "At the edge"],
+    "answer": 3
+  },
+  {
+    "qNo": 76,
+    "q": "Where does the Bayes rule can be used?",
+    "options": ["Solving queries", "Increasing complexity", "Decreasing complexity", "Answering probabilistic query"],
+    "answer": 3
+  },
+  {
+    "qNo": 77,
+    "q": "Where does the degree of belief is applied?",
+    "options": ["Propositions", "Literals", "Variables", "Statements"],
+    "answer": 0
+  },
+  {
+    "qNo": 78,
+    "q": "Which model in system modelling depicts the static nature of the system?",
+    "options": ["Behavioral Model", "Context Model", "Structural Model", "Data Model"],
+    "answer": 2
+  },
+  {
+    "qNo": 79,
+    "q": "Which of the following is NOT an advantage of using shared, dynamically linked libraries as opposed to using statically linked libraries?",
+    "options": [
+      "Smaller sizes of executable files",
+      "Lesser overall page fault rate in the system",
+      "Faster program startup",
+      "Existing programs need not be re-linked to take advantage of newer versions of libraries"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 80,
+    "q": "Which of the following is type of unsupervised learning?",
+    "options": ["clustering", "association", "both clustering and association", "None of these"],
+    "answer": 2
+  },
+  {
+    "qNo": 81,
+    "q": "Which phase is not part of the software lifecycle model?",
+    "options": ["Testing", "Abstraction", "Coding", "Maintenance"],
+    "answer": 1
+  },
+  {
+    "qNo": 82,
+    "q": "Which algorithm is used for solving temporal probabilistic reasoning?",
+    "options": ["Hill-climbing search", "Hidden Markov model", "Depth-first search", "Breadth-first search"],
+    "answer": 1
+  },
+  {
+    "qNo": 83,
+    "q": "Which algorithm places two actions into a plan without specifying which should come first?",
+    "options": ["Full-order planner", "Total-order planner", "Semi-order planner", "Partial-order planner"],
+    "answer": 3
+  },
+  {
+    "qNo": 84,
+    "q": "Which clause of an SQL query projects Column Names?",
+    "options": ["SELECT", "FROM", "GROUP BY", "ORDER BY"],
+    "answer": 0
+  },
+  {
+    "qNo": 85,
+    "q": "Which entity of the HDFS architecture manages the file system namespace and controls access to files?",
+    "options": ["Name node", "Client", "Data node", "Slave node"],
+    "answer": 0
+  },
+  {
+    "qNo": 86,
+    "q": "Which environment is called as semi dynamic?",
+    "options": [
+      "Environment does not change with the passage of time",
+      "Agent performance changes",
+      "Environment will be changed",
+      "Environment does not change with the passage of time, but Agent performance changes"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 87,
+    "q": "Which function has a higher growth factor?",
+    "options": ["logarithmic", "numeric raised by variable(N^...)", "variable raised by number (2^...)", "All of these"],
+    "answer": 2
+  },
+  {
+    "qNo": 88,
+    "q": "Which is true for Decision theory?",
+    "options": [
+      "Decision Theory = Probability theory + utility theory",
+      "Decision Theory = Inference theory + utility theory",
+      "Decision Theory = Uncertainty + utility theory",
+      "Decision Theory = Probability theory + preference"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 89,
+    "q": "Which is used to compute the truth of any sentence?",
+    "options": [
+      "Semantics of propositional logic",
+      "Alpha-beta pruning",
+      "First-order logic",
+      "Both Semantics of propositional logic & Alpha-beta pruning"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 90,
+    "q": "Which line of code would create a line plot in form of red squares with x = x and y = y?",
+    "options": [
+      "ax.plot(x, y, 'red', marker = 'square')",
+      "ax.plot(x, y, 'R-', marker = 'sqr')",
+      "ax.plot(x, y, 'r', 's')",
+      "ax.plot(x, y, 'r-', marker = 's')"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 91,
+    "q": "Which method is mainly used for automated reasoning?",
+    "options": ["Backward chaining", "Forward chaining", "Logic programming", "Parallel programming"],
+    "answer": 2
+  },
+  {
+    "qNo": 92,
+    "q": "Which of the following framework activities are carried out in Adaptive Software Development (ASD)?",
+    "options": [
+      "Assumption, Association, Learning",
+      "The investigation, Strategy, Coding",
+      "Requirements gathering, Adaptive cycle planning, Iterative development",
+      "Process design, Prototyping, Testing"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 93,
+    "q": "Which of the following algorithms is most suitable for the multiplication of the numbers, 00111110 and 1110?",
+    "options": ["Booth’s Algorithm", "Modified Booth’s algorithm", "Sign Magnitude algorithm", "Normal binary multiplication"],
+    "answer": 0
+  },
+  {
+    "qNo": 94,
+    "q": "Which of the following risks are derived from the software or hardware technologies that are used to develop the system?",
+    "options": ["Managerial risks", "Technology risks", "Estimation risks", "Organizational risks"],
+    "answer": 1
+  },
+  {
+    "qNo": 95,
+    "q": "Which of the following advanced visualization techniques is most appropriate for exploring large datasets?",
+    "options": ["Geospatial mapping", "Network visualization", "Sankey diagram", "Bubble chart"],
+    "answer": 1
+  },
+  {
+    "qNo": 96,
+    "q": "Which of the following algorithm can’t be used with linked list?",
+    "options": ["merge sort", "insertion sort", "linear search", "binary search"],
+    "answer": 3
+  },
+  {
+    "qNo": 97,
+    "q": "Which of the following algorithm is applicable for solving temporal probabilistic reasoning?",
+    "options": ["Hidden Markov model", "Hill climbing search algorithm", "Depth-first search algorithm", "Breadth-first search algorithm"],
+    "answer": 0
+  },
+  {
+    "qNo": 98,
+    "q": "Which of the following are correct ways to increase security in Fog computing? I. Decentralization II. Network Segmentation III. Edge Security",
+    "options": ["I only", "Both I and II", "Both II and III", "I, II and III"],
+    "answer": 3
+  },
+  {
+    "qNo": 99,
+    "q": "Which of the following are disadvantages of fog computing? I. Congestion may occur between the host and the fog node due to increased traffic II. Power consumption increases when another layer is placed between the host and the cloud. III. Scheduling tasks between host and fog nodes along with fog nodes and the cloud is simple.",
+    "options": ["I only", "Both I and II", "Both II and III", "I, II and III"],
+    "answer": 1
+  },
+  {
+    "qNo": 100,
+    "q": "Which of the following are equivalent? 1. ¬P ∨ Q 2. P ⊃ Q 3. ¬Q ⊃ ¬P 4. P or ¬Q",
+    "options": ["Only 1 and 2", "Only 2", "Only 1, 2 and 4", "Only 1, 2 and 3"],
+    "answer": 3
+  },
+  {
+    "qNo": 101,
+    "q": "Which of the following are the proposition symbols in Artificial Intelligence?",
+    "options": ["true, false, and null", "true", "false", "true and false"],
+    "answer": 3
+  },
+  {
+    "qNo": 102,
+    "q": "Which of the following artificial intelligence algorithm enforces a fixed depth limit on nodes?",
+    "options": ["Bidirectional search", "Depth-first search", "Iterative deepening search", "Depth-limited search"],
+    "answer": 3
+  },
+  {
+    "qNo": 103,
+    "q": "Which of the following can be used to evaluate the performance of a Classification Model?",
+    "options": ["Confusion Matrix", "Context-Free Grammar", "Word Cloud", "Gradient Descent"],
+    "answer": 0
+  },
+  {
+    "qNo": 104,
+    "q": "Which of the following can improve the performance of an AI agent?",
+    "options": ["Perceiving", "Observing", "Learning", "Imitating"],
+    "answer": 2
+  },
+  {
+    "qNo": 105,
+    "q": "Which of the following code retrieves session ID specified by the client in programming using Servlets?",
+    "options": [
+      "request.getRequestedSessionId()",
+      "response.getRequestedSessionId()",
+      "Header.getRequestedSessionId()",
+      "request.getRequestedClientSessionId()"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 106,
+    "q": "Which of the following concurrency control protocols ensures both conflict serializability and freedom from deadlock?",
+    "options": [
+      "2-phase locking protocol",
+      "Strict 2PL",
+      "Timestamp",
+      "Both (a) and (c)"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 107,
+    "q": "Which of the following cross validation versions is suitable quicker cross-validation for very large datasets with hundreds of thousands of samples?",
+    "options": [
+      "k-fold cross-validation",
+      "Leave-one-out cross-validation",
+      "Holdout method",
+      "Dropout method"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 108,
+    "q": "Which of the following divides the input domain into classes containing data?",
+    "options": [
+      "Equivalent partitioning",
+      "Environment partitioning",
+      "Procedure division",
+      "Compilation division"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 109,
+    "q": "Which of the following function is used to find the feasibility of a complete game tree?",
+    "options": [
+      "Transposition",
+      "Evaluation function",
+      "Alpha-beta pruning",
+      "Hill Climbing"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 110,
+    "q": "Which of the following functions is used for generating histogram in R?",
+    "options": [
+      "hist()",
+      "histogram()",
+      "hist_chart()",
+      "histplot()"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 111,
+    "q": "Which of the following graph can be used for simple summarization of data?",
+    "options": [
+      "Scatterplot",
+      "Overlaying",
+      "Barplot",
+      "Histogram"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 112,
+    "q": "Which of the following implementations is ideal for returning the element at a given position from a list?",
+    "options": [
+      "singly linked list",
+      "doubly linked list",
+      "array implementation",
+      "doubly circular linked list"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 113,
+    "q": "Which of the following implements stack operation for the purpose of searching the states?",
+    "options": [
+      "Depth-limited search",
+      "Breadth-first search",
+      "Depth-first search",
+      "Best First Search"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 114,
+    "q": "Which of the following is a benefit of interactive data visualization?",
+    "options": [
+      "It reduces the complexity of data.",
+      "It helps users to explore the data in depth.",
+      "It is a passive way of consuming data.",
+      "It only works with small datasets."
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 115,
+    "q": "Which of the following is a geospatial data visualization technique?",
+    "options": [
+      "Scatter plot",
+      "Word cloud",
+      "Choropleth map",
+      "Bar chart"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 116,
+    "q": "Which of the following is a popular tool for creating advanced visualizations?",
+    "options": [
+      "R",
+      "Excel",
+      "Python",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 117,
+    "q": "Which of the following is a tool for creating interactive data visualizations?",
+    "options": [
+      "Microsoft Word",
+      "Adobe Photoshop",
+      "Tableau",
+      "Google Sheets"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 118,
+    "q": "Which of the following is a wide-column type of database?",
+    "options": [
+      "ORACLE",
+      "IBM DB2",
+      "CASSANDRA",
+      "MS ACCESS"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 119,
+    "q": "Which of the following is among the primary uses of cloud computing?",
+    "options": [
+      "security",
+      "data storage",
+      "data privacy",
+      "operational cost"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 120,
+    "q": "Which of the following is an advantage of using interactive data visualization tools like Tableau?",
+    "options": [
+      "They require minimal data preparation.",
+      "They can only create simple visualizations.",
+      "They allow for real-time data analysis.",
+      "They only work on desktop computers."
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 121,
+    "q": "Which of the following is an attribute of Strong or Generalized AI?",
+    "options": [
+      "Can perform specific tasks, but cannot learn new ones",
+      "Operate with human-level consciousness",
+      "Perform independent tasks",
+      "Cannot teach itself new strategies"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 122,
+    "q": "Which of the following is an example of an unsupervised learning problem?",
+    "options": [
+      "Predicting the stock market",
+      "Recommending products to users",
+      "Spam filtering",
+      "Sentiment analysis"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 123,
+    "q": "Which of the following is an example of geospatial data visualization?",
+    "options": [
+      "A bar chart showing the sales revenue by region",
+      "A scatter plot showing the correlation between two variables",
+      "A map showing the population density by state",
+      "A heat map showing the website traffic by time of day"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 124,
+    "q": "Which of the following is an example of interactive data visualization?",
+    "options": [
+      "A static bar chart",
+      "A scatter plot with a slider for adjusting the time range",
+      "A pie chart",
+      "A line graph with different colors for each line"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 125,
+    "q": "Which of the following is an intractable algorithm functionality?",
+    "options": [
+      "exponential",
+      "numeric raised by variable (N^...)",
+      "variable raised by number (2^...)",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 126,
+    "q": "Which of the following is correct with respect to the Two-phase commit protocol?",
+    "options": [
+      "Ensures serializability",
+      "Prevents Deadlock",
+      "Detects Deadlock",
+      "Recover from Deadlock"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 127,
+    "q": "Which of the following is effective in data extraction, transformation and loading?",
+    "options": [
+      "Hadoop",
+      "MS ACCESS",
+      "Tableau",
+      "Pyplot"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 128,
+    "q": "Which of the following is implemented on DataFrame to compute the correlation between like-labelled Series contained in different DataFrame objects in Python?",
+    "options": [
+      "corwith",
+      "corwit",
+      "corrwith",
+      "corwidth"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 129,
+    "q": "Which of the following is incorrect limitation of Expert Systems?",
+    "options": [
+      "Limitations of the technology",
+      "Difficult knowledge acquisition",
+      "Easy to maintain",
+      "High development costs"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 130,
+    "q": "Which of the following is NOT a common type of advanced visualization technique used in geospatial analysis?",
+    "options": [
+      "Choropleth map",
+      "Dot density map",
+      "Proportional symbol map",
+      "Network visualization"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 131,
+    "q": "Which of the following is NOT a common type of advanced visualization technique used in predictive modeling?",
+    "options": [
+      "Cluster analysis",
+      "Decision trees",
+      "Random forests",
+      "Support vector machines"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 132,
+    "q": "Which of the following is NOT a common type of advanced visualization technique?",
+    "options": [
+      "Small multiple",
+      "Choropleth map",
+      "Heatmap",
+      "Multidimensional scaling"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 133,
+    "q": "Which of the following is NOT a common use case for advanced data visualization techniques?",
+    "options": [
+      "Dashboarding",
+      "Predictive modelling",
+      "Fraud detection",
+      "Market research"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 134,
+    "q": "Which of the following is NOT a commonly used network visualization technique?",
+    "options": [
+      "Heat map",
+      "Node-link diagram",
+      "Adjacency matrix",
+      "Sankey diagram"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 135,
+    "q": "Which of the following is NOT a current application of AI?",
+    "options": [
+      "Self-driving vehicle utilizing computer vision to navigate around objects",
+      "Classifying rock samples to identify best places to drill for oil",
+      "Collaborative robots helping humans lift heavy containers",
+      "Making precision patient diagnosis and prescribing independent treatment"
+    ],
+    "answer": 3
+  },
+  
+];
+
+
+    const quizDiv = document.getElementById("quiz");
+
+    // Render questions
+    questions.forEach((qObj, index) => {
+      const qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      const qText = document.createElement("h3");
+      qText.innerText = `${index + 1}. ${qObj.q}`;
+      qBox.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      qObj.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${index}`;
+        input.value = i;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt));
+        optionsDiv.appendChild(label);
+      });
+
+      const resultDiv = document.createElement("div");
+      resultDiv.className = "result";
+      resultDiv.id = `result${index}`;
+
+      qBox.appendChild(optionsDiv);
+      qBox.appendChild(resultDiv);
+      quizDiv.appendChild(qBox);
+    });
+
+    // Check all answers at once
+    function checkAll() {
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((qObj, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const resultDiv = document.getElementById(`result${index}`);
+        if (!selected) {
+          resultDiv.innerHTML = "Not Attempted!";
+          resultDiv.className = "result wrong";
+          wrong++;
+          return;
+        }
+        if (parseInt(selected.value) === qObj.answer) {
+          resultDiv.innerHTML = "✅ Correct";
+          resultDiv.className = "result correct";
+          correct++;
+        } else {
+          resultDiv.innerHTML = "❌ Wrong (Correct Answer: " + qObj.options[qObj.answer] + ")";
+          resultDiv.className = "result wrong";
+          wrong++;
+        }
+      });
+
+      document.getElementById("summary").innerHTML = 
+        `You got ${correct} correct and ${wrong} wrong out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
